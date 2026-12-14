@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Options Trading Course</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Open Sans", sans-serif; color: #222; background: #fff; }
+    .hero { background: #000; color: #fff; text-align: center; padding: 36px 16px 28px; }
+    h1 { color: #eac700; font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 800; text-transform: capitalize; }
+    .hero p { margin-top: 8px; font-size: 1.15rem; }
+    .video-wrap { max-width: 960px; margin: 0 auto; padding: 0 0 8px; background: #000; }
+    .video { position: relative; padding-top: 56.25%; }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .split { max-width: 1000px; margin: 0 auto; padding: 36px 20px 48px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px; align-items: center; }
+    .split img { width: 100%; max-width: 420px; height: auto; }
+    h2 { font-size: 1.35rem; margin-bottom: 14px; }
+    ul { list-style: none; }
+    li { margin: 8px 0 8px 4px; line-height: 1.4; }
+    li::before { content: "✓ "; font-weight: 700; }
+    .note { margin: 16px 0; line-height: 1.5; }
+    .btn { display: inline-block; background: #000; color: #fff; text-decoration: none; border: 1px solid #f4fcff; border-radius: 400px; padding: 12px 22px; font-weight: 700; cursor: pointer; }
+    footer { background: #3a3a3a; color: #eee; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; align-items: center; padding: 28px 24px; }
+    footer img { width: 120px; }
+    footer a { color: #eee; }
+    footer p, footer div { text-align: center; }
+    dialog { border: 0; border-radius: 12px; padding: 28px 22px; max-width: 440px; width: calc(100% - 32px); }
+    dialog::backdrop { background: rgba(0,0,0,.55); }
+    dialog h2 { text-align: center; }
+    dialog label { display: block; font-size: 0.85rem; margin: 12px 0 4px; }
+    dialog input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+    dialog button[type="submit"] { margin-top: 16px; width: 100%; background: #000; color: #fff; border: 0; border-radius: 400px; padding: 12px; font: inherit; font-weight: 700; cursor: pointer; }
+    .x { position: absolute; top: 8px; right: 12px; background: none; border: 0; font-size: 1.4rem; cursor: pointer; }
+    dialog { position: relative; }
+    @media (max-width: 760px) {
+      .split, footer { grid-template-columns: 1fr; text-align: center; }
+      .split img { margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>The Exclusive Options Trading Course™</h1>
+    <p>Everything that you ever need to know about options is here.</p>
+  </header>
+  <div class="video-wrap">
+    <div class="video">
+      <iframe src="https://fast.wistia.net/embed/iframe/aev6jsbpw0?autoplay=0" title="Options trading course" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    </div>
+  </div>
+  <section class="split">
+    <img src="/images/funnel/workbook.png" alt="Options trading workbook">
+    <div>
+      <h2>The Exclusive Options Trading Course™ does three things:</h2>
+      <ul>
+        <li><b>Educate:</b> Everything that ever need to know about about is here.</li>
+        <li><b>Prepare:</b> I used real time examples in breaking down these concepts.</li>
+        <li><b>Comprehensive:</b> Its very detailed, so hang tight.</li>
+      </ul>
+      <p class="note">In this training and PDF, I'll show you exact ways that I use options to help me make money in the stock market.</p>
+      <button class="btn" type="button" id="open-popup">Download Your Workbook Here</button>
+    </div>
+  </section>
+  <footer>
+    <img src="/images/funnel/course-logo.png" alt="Kay Capitals University">
+    <p>©2023 Kay Capitals University</p>
+    <div><a href="https://kcmastermind.com/terms-of-service">Terms</a> &amp; <a href="https://kcmastermind.com/privacy-policy">Privacy</a></div>
+  </footer>
+  <dialog id="lead">
+    <button class="x" type="button" id="close-popup" aria-label="Close">×</button>
+    <h2>Tell us where to send your copy...</h2>
+    <form id="lead-form" action="#lead" method="post">
+      <label for="first_name">First Name</label>
+      <input id="first_name" name="first_name" placeholder="First Name" required>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="Email" required>
+      <label for="phone_number">Phone number</label>
+      <input id="phone_number" name="phone_number" type="tel" placeholder="Phone number" autocomplete="tel">
+      <button type="submit">Send it to me!</button>
+    </form>
+  </dialog>
+  <script>
+    var lead = document.getElementById("lead");
+    document.getElementById("open-popup").addEventListener("click", function () { lead.showModal(); });
+    document.getElementById("close-popup").addEventListener("click", function () { lead.close(); });
+    document.getElementById("lead-form").addEventListener("submit", function (e) { e.preventDefault(); });
+  </script>
+</body>
+</html>
