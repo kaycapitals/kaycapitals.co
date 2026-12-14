@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>enjoy the trade checklist</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Open Sans", sans-serif; color: #2f2f2f; background: #fff; }
+    .band { background: #d3664c; text-align: center; padding: 18px 16px 14px; }
+    .band img { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; background: #111; }
+    .thanks { text-align: center; padding: 28px 16px 48px; }
+    h1 { font-size: clamp(2rem, 4vw, 2.6rem); font-weight: 700; margin-bottom: 16px; }
+    .video { max-width: 860px; margin: 0 auto; }
+    .video-frame { position: relative; padding-top: 56.25%; background: #000; }
+    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .choices { background: #e5d8d1; padding: 44px 16px 64px; text-align: center; }
+    .choices > p { max-width: 760px; margin: 0 auto 28px; font-style: italic; line-height: 1.55; }
+    .card {
+      max-width: 980px; margin: 18px auto; background: #fff; border-radius: 6px;
+      display: grid; grid-template-columns: 140px 1fr auto; gap: 18px; align-items: center;
+      padding: 16px 22px; text-align: left;
+    }
+    .card img { width: 110px; height: auto; }
+    .card .round { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; }
+    .card h2 { font-weight: 400; font-size: 1.25rem; }
+    .card .sub { color: #444; }
+    .status { text-align: right; color: #c45b4a; font-size: 0.95rem; }
+    .join {
+      display: inline-block; background: #9b1b1b; color: #fff; text-decoration: none;
+      padding: 10px 16px; border-radius: 4px; font-weight: 700; font-size: 0.95rem;
+    }
+    .join:hover { background: #7a1515; }
+    .tiny { display: block; margin-top: 6px; font-size: 0.8rem; color: #666; text-align: center; }
+    footer { background: #000; color: #ddd; text-align: center; padding: 28px 16px 22px; font-size: 0.92rem; }
+    footer a { color: #ddd; text-decoration: none; margin: 0 8px; }
+    footer p { margin-top: 12px; font-size: 0.85rem; }
+    @media (max-width: 700px) {
+      .card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .status { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="band">
+    <img src="/images/funnel/lords-logo.png" alt="Day Trading Lords">
+  </header>
+  <section class="thanks">
+    <h1>Thank You!</h1>
+    <div class="video">
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/OLyMpwQSgiU?autoplay=0&modestbranding=1&controls=0&showinfo=0&rel=0&hd=1&wmode=transparent" title="Level 2 times and sales" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+  <section class="choices">
+    <p>While you wait for the system to mail you the pdf for the trading checklist. You have two choices, either check the video above on Level 2 / times &amp; sales or check some of the cool things below:</p>
+    <article class="card">
+      <img src="/images/funnel/checklist-thumb.png" alt="Trading checklist preview">
+      <h2>Trading Checklist</h2>
+      <div class="status">Trading Checklist<br>(On its way!)</div>
+    </article>
+    <article class="card">
+      <img class="round" src="/images/funnel/lords-logo.png" alt="Day Trading Lords">
+      <h2>PREMIUM Day Trading Lords Discord<br><span class="sub">(Options Trading, Live Alerts &amp; LIVE Trading Analysis)</span></h2>
+      <div>
+        <a class="join" href="https://launchpass.com/kay-capitals/lords" target="_blank" rel="noopener">Join Lords</a>
+        <span class="tiny">Premium Trading Discord</span>
+      </div>
+    </article>
+  </section>
+  <footer>
+    <a href="https://kcmastermind.com/support">Contact Us</a>
+    <a href="https://kcmastermind.com/terms-of-service">Tems of Use</a>
+    <a href="https://kcmastermind.com/privacy-policy">Privacy Policy</a>
+    <p>© 2023 KC Mastermind Pty Ltd - All rights reserved</p>
+  </footer>
+</body>
+</html>
