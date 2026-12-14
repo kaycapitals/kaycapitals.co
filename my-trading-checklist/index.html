@@ -3,54 +3,162 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Day Trading Lords</title>
+  <title>My Trading Checklist</title>
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Open Sans", sans-serif; color: #333; background: #fff; min-height: 100vh; display: flex; flex-direction: column; }
-    .logo { padding: 22px 28px; }
-    .logo img { width: 150px; height: auto; }
-    main { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 40px 20px 80px; }
-    h1 { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 700; margin-bottom: 14px; }
-    p { color: #555; line-height: 1.5; margin-bottom: 22px; }
-    .btn { display: inline-block; background: #0e2433; color: #fff; text-decoration: none; padding: 12px 18px; font-weight: 700; }
-    footer { background: #071824; color: #9ec9e8; padding: 48px 24px; }
-    .foot { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 20px; align-items: start; }
-    footer img { width: 140px; }
-    h2 { color: #fff; font-size: 1rem; margin-bottom: 10px; }
-    footer a { display: block; color: #7eb6e6; text-decoration: none; margin: 6px 0; }
-    @media (max-width: 700px) { .foot { grid-template-columns: 1fr; } }
+    body {
+      min-height: 100vh;
+      font-family: "Open Sans", sans-serif;
+      color: #111;
+      background-color: #fff;
+      background-image: linear-gradient(rgba(255, 220, 175, 0.62), rgba(255, 220, 175, 0.62)), url("/images/funnel/paper-texture.jpg");
+      background-size: cover;
+      background-position: center;
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .sheet { text-align: center; }
+    .sheet img { width: 78%; max-width: 380px; height: auto; }
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #1b1b1b;
+      border-top: none;
+      border-radius: 0 0 4px 4px;
+      box-shadow: 0 18px 19px 6px rgba(0, 0, 0, 0.23);
+      padding: 36px 40px 32px;
+      text-align: center;
+    }
+    .kicker {
+      color: rgb(228, 59, 44);
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-weight: 800;
+      font-size: clamp(1.55rem, 2.8vw, 2.35rem);
+      line-height: 1.2;
+      text-transform: capitalize;
+      margin-bottom: 18px;
+    }
+    form { margin-top: 4px; }
+    label.sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+    input[type="email"] {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      border-radius: 4px;
+      font: inherit;
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .send {
+      display: block;
+      width: 100%;
+      margin-bottom: 12px;
+      border: 0;
+      border-radius: 6px;
+      padding: 14px 16px;
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, rgb(82, 82, 88) 0%, rgb(21, 21, 23) 100%);
+    }
+    .send:hover { background: linear-gradient(180deg, rgb(76, 76, 80) 2%, rgb(21, 21, 23) 100%); }
+    .gold {
+      display: block;
+      width: 100%;
+      border: 2px solid rgb(27, 69, 63);
+      border-radius: 8px;
+      padding: 16px 16px;
+      color: rgb(35, 25, 0);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, rgb(254, 213, 126) 1%, rgb(255, 188, 0) 95%);
+    }
+    .gold:hover { background: linear-gradient(180deg, rgb(255, 220, 142) 14%, rgb(255, 188, 0) 100%); }
+    .instant {
+      display: inline-block;
+      margin-top: 14px;
+      background: none;
+      border: 0;
+      color: #000;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: underline;
+    }
+    .secure {
+      margin-top: 14px;
+      color: rgb(228, 59, 44);
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+    .lock { color: rgb(231, 145, 47); margin-right: 6px; }
+    .fine {
+      margin-top: 16px;
+      font-size: 0.78rem;
+      line-height: 1.7;
+      color: #333;
+      font-weight: 400;
+    }
+    .fine a { color: #111; }
+    @media (max-width: 800px) {
+      .wrap { grid-template-columns: 1fr; padding: 28px 16px 40px; }
+      .sheet img { width: 72%; }
+      .card { border-top: 2px solid #1b1b1b; border-radius: 4px; padding: 28px 18px; }
+    }
   </style>
 </head>
 <body>
-  <div class="logo"><img src="/images/funnel/boss-logo.png" alt="Lords, Boss, Trader's Paradise"></div>
-  <main>
-    <div>
-      <h1>Page not found</h1>
-      <p>We tried everything to look for your requested page,<br>but we weren't able to find it. :(</p>
-      <a class="btn" href="https://">Go Somewhere Else</a>
+  <div class="wrap">
+    <div class="sheet">
+      <img src="/images/funnel/checklist-sheet.png" alt="Consistent $10k months and up checklist">
     </div>
-  </main>
-  <footer>
-    <div class="foot">
-      <img src="/images/funnel/logoipsum.png" alt="logoipsum">
-      <div>
-        <h2>Pages</h2>
-        <a href="https://">Home</a>
-        <a href="https://">About Us</a>
-        <a href="https://">Contact Us</a>
-        <a href="https://">Products</a>
-      </div>
-      <div>
-        <h2>Social</h2>
-        <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://twitter.com" target="_blank" rel="noopener">Twitter</a>
-        <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://pinterest.com" target="_blank" rel="noopener">Pinterest</a>
-      </div>
+    <div class="card">
+      <p class="kicker">CONSISTENT $10K/M CHECKLIST:</p>
+      <h1>"print this template out and start using right away, <u>took me 4 years</u> to come up with this version of the checklist."</h1>
+      <form action="/enjoy-the-trade-checklist/" method="get">
+        <label class="sr" for="email">Email</label>
+        <input id="email" type="email" placeholder="Email" required autocomplete="email">
+        <button class="send" type="submit">Yes, Send Me a Copy</button>
+        <button class="gold" type="submit">Get The Free Template</button>
+        <button class="instant" type="submit">Click Here For Instant Access</button>
+      </form>
+      <p class="secure"><span class="lock" aria-hidden="true">&#128274;</span>Your Information is 100% Secure And Will Never Be Shared@</p>
+      <p class="fine">
+        Copyright © 2023+ - All Rights Reserved<br>
+        Questions? email support@kcmastermind.com<br><br>
+        <a href="https://kcmastermind.com/disclaimer">Disclaimer</a>
+        |
+        <a href="https://kcmastermind.com/privacy-policy">Privacy Policy</a>
+      </p>
     </div>
-  </footer>
+  </div>
 </body>
 </html>
