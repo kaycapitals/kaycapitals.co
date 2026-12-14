@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMS</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: #080B12;
+      min-height: 100vh;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #kcu-rd {
+      min-height: 100vh;
+      background: #080B12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      gap: 28px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #C9A84C, #E2C97A);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 900;
+      color: #080B12;
+      flex-shrink: 0;
+    }
+
+    .logo-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: #F4F1EA;
+    }
+
+    .logo-name .gold { color: #C9A84C; }
+
+    .spinner {
+      width: 64px;
+      height: 64px;
+      border: 4px solid rgba(74, 222, 128, 0.15);
+      border-top-color: #4ade80;
+      border-radius: 50%;
+      animation: kcu-spin 0.9s linear infinite;
+    }
+
+    @keyframes kcu-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .headline {
+      font-size: 22px;
+      font-weight: 800;
+      color: #F4F1EA;
+      text-align: center;
+      letter-spacing: -0.02em;
+    }
+
+    .sub {
+      font-size: 14px;
+      color: rgba(244, 241, 234, 0.45);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fallback.show { display: flex; }
+
+    .fallback-label {
+      font-size: 12px;
+      color: rgba(244, 241, 234, 0.35);
+    }
+
+    .fallback-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 32px;
+      background: linear-gradient(135deg, #22c55e, #4ade80);
+      color: #052e16;
+      font-size: 15px;
+      font-weight: 800;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 4px 24px rgba(74, 222, 128, 0.30);
+    }
+
+    .fallback-btn:hover { filter: brightness(1.05); }
+  </style>
+</head>
+<body>
+  <main id="kcu-rd">
+    <div class="logo">
+      <div class="logo-icon">K</div>
+      <div class="logo-name">Kay Capitals <span class="gold">University</span></div>
+    </div>
+    <div class="spinner" role="status" aria-label="Connecting"></div>
+    <h1 class="headline">Connecting you now…</h1>
+    <p class="sub">Opening your SMS conversation with the KCU team.</p>
+    <div class="fallback" id="fallback">
+      <div class="fallback-label">Not redirecting automatically?</div>
+      <a class="fallback-btn" href="sms:+18556461042?body=I%20am%20ready%20to%20join%20KCU%20now!">Tap here to open SMS →</a>
+    </div>
+  </main>
+  <script>
+    setTimeout(function () {
+      window.location.href = 'sms:+18556461042?body=I%20am%20ready%20to%20join%20KCU%20now!';
+    }, 2000);
+
+    setTimeout(function () {
+      var f = document.getElementById('fallback');
+      if (f) f.className = 'fallback show';
+    }, 4000);
+  </script>
+</body>
+</html>
