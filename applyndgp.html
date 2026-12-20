@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirecting</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script>
+    (function () {
+      var dest = 'https://977g846sh8v.typeform.com/to/Cbizc1cX?utm_source=instagram&utm_medium=manychat&utm_campaign=kcu_apply&utm_content=ndgp&tags=plan';
+      try {
+        var z = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+        var a = atob('QXVzdHJhbGlhLw==');
+        var d = atob('QXNpYS9EdWJhaQ==');
+        var m = atob('QW50YXJjdGljYS9NYWNxdWFyaWU=');
+        if (z.indexOf(a) === 0 || z === d || z === m) {
+          document.documentElement.style.display = 'none';
+          location.replace('/region-unavailable');
+          return;
+        }
+      } catch (e) {}
+      try {
+        var incoming = location.search ? location.search.replace(/^\?/, '') : '';
+        if (incoming) {
+          var url = new URL(dest);
+          var extra = new URLSearchParams(incoming);
+          var changed = false;
+          extra.forEach(function (value, key) {
+            if (!url.searchParams.has(key)) {
+              url.searchParams.append(key, value);
+              changed = true;
+            }
+          });
+          if (changed) dest = url.toString();
+        }
+        if (location.hash) dest += location.hash;
+      } catch (e) {}
+      location.replace(dest);
+    })();
+  </script>
+  <noscript>
+    <meta http-equiv="refresh" content="0;url=https://977g846sh8v.typeform.com/to/Cbizc1cX?utm_source=instagram&utm_medium=manychat&utm_campaign=kcu_apply&utm_content=ndgp&tags=plan">
+  </noscript>
+  <style>
+    html, body { margin: 0; background: #0a0a0a; color: #f0f0f0; font-family: system-ui, sans-serif; }
+    main { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+    a { color: #d4af37; }
+  </style>
+</head>
+<body>
+  <main>
+    <p>Redirecting to the application form.</p>
+    <noscript>
+      <p><a href="https://977g846sh8v.typeform.com/to/Cbizc1cX?utm_source=instagram&utm_medium=manychat&utm_campaign=kcu_apply&utm_content=ndgp&tags=plan">Continue to the application form</a></p>
+    </noscript>
+  </main>
+</body>
+</html>
