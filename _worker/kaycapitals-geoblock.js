@@ -3,6 +3,8 @@
 // Secret binding: BYPASS_TOKEN (set via Cloudflare, never stored in this file).
 // Preview only: this file is not deployed. After the existing blocks, any capitalization of
 // /DayTradingMachine is rewritten to the GitHub Pages path so the HTML redirect can run.
+// Also preview-only: /ndgp/trading-plan.pdf is not served as a top-level navigation, so a
+// direct PDF URL cannot skip the /ndgp timezone check. Allowed PDF fetches get a download header.
 
 const BLOCKED_COUNTRIES = new Set(['AU', 'AE', 'T1']); // T1 = Tor exit nodes
 
@@ -181,6 +183,63 @@ function fetchOrigin(request) {
   return fetch(new Request(canonical.toString(), request));
 }
 
+const NDGP_PDF_PATH = '/ndgp/trading-plan.pdf';
+const NDGP_PAGE_PATH = '/ndgp';
+
+function isNdgpPdfPath(pathname) {
+  return pathname === NDGP_PDF_PATH;
+}
+
+// Top-level opens of the PDF file would skip the HTML timezone check. Send those
+// requests to /ndgp instead. fetch() from the download page is left alone.
+function isTopLevelPdfNavigation(request) {
+  const dest = String(request.headers.get('sec-fetch-dest') || '').toLowerCase();
+  if (dest) return dest === 'document' || dest === 'iframe' || dest === 'frame';
+  const mode = String(request.headers.get('sec-fetch-mode') || '').toLowerCase();
+  if (mode) return mode === 'navigate';
+  const accept = String(request.headers.get('accept') || '');
+  return accept.includes('text/html');
+}
+
+function ndgpPdfNavigationRedirect(url) {
+  const next = new URL(url.toString());
+  next.pathname = NDGP_PAGE_PATH;
+  return Response.redirect(next.toString(), 302);
+}
+
+// Stream the PDF through. GitHub Pages cannot set Content-Disposition itself.
+function withPdfDownloadHeaders(response) {
+  const headers = new Headers(response.headers);
+  headers.set('content-disposition', 'attachment; filename="Trading Plan.pdf"');
+  headers.set('cache-control', 'no-store, no-cache, must-revalidate, private');
+  headers.set('x-robots-tag', 'noindex, nofollow');
+  headers.set('x-content-type-options', 'nosniff');
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
+async function passThrough(request) {
+  const url = new URL(request.url);
+  const response = await fetchOrigin(request);
+  if (isNdgpPdfPath(url.pathname)) {
+    if (!response.ok) return response;
+    return withPdfDownloadHeaders(response);
+  }
+  const type = response.headers.get('content-type') || '';
+  if (!type.toLowerCase().includes('text/html')) return response;
+
+  return new HTMLRewriter()
+    .on('head', {
+      element(el) {
+        el.prepend(`<script>${CLOCK_SCRIPT}</script>`, { html: true });
+      },
+    })
+    .transform(response);
+}
+
 function isTrustedCrawler(ua, asn) {
   for (const c of CRAWLERS) {
     if (c.re.test(ua) && c.asns.includes(asn)) return true;
@@ -202,7 +261,7 @@ export default {
         if (suppliedKey && (await timingSafeEqualStr(suppliedKey, env.BOT_VIEW_KEY))) {
           const headers = new Headers(request.headers);
           headers.delete(BOT_VIEW_HEADER);
-          return fetchOrigin(new Request(request, { headers }));
+          return passThrough(new Request(request, { headers }));
         }
       }
       const asn = Number(cf.asn) || 0;
@@ -229,7 +288,7 @@ export default {
         bypass = getCookie(request, BYPASS_COOKIE) === expected;
       }
 
-      if (bypass) return fetchOrigin(request);
+      if (bypass) return passThrough(request);
 
       // 2. Country block (applies to everyone, crawlers and bypass holders included).
       if (blockedCountry) return blockResponse();
@@ -240,18 +299,13 @@ export default {
       // 4. Client-redirect target for the device timezone layer.
       if (url.pathname === BLOCK_PATH || url.pathname === BLOCK_PATH + '/') return blockResponse();
 
-      // 5. Pass through to origin; inject the timezone check into HTML pages.
-      const response = await fetchOrigin(request);
-      const type = response.headers.get('content-type') || '';
-      if (!type.toLowerCase().includes('text/html')) return response;
+      // 5. Direct PDF navigations go through /ndgp so the timezone check still runs.
+      if (isNdgpPdfPath(url.pathname) && isTopLevelPdfNavigation(request)) {
+        return ndgpPdfNavigationRedirect(url);
+      }
 
-      return new HTMLRewriter()
-        .on('head', {
-          element(el) {
-            el.prepend(`<script>${CLOCK_SCRIPT}</script>`, { html: true });
-          },
-        })
-        .transform(response);
+      // 6. Pass through to origin; inject the timezone check into HTML pages.
+      return passThrough(request);
     } catch (err) {
       // Fail closed for blocked, empty or unknown countries. Fail open for all others,
       // so a Worker bug does not take the site down for allowed visitors.
