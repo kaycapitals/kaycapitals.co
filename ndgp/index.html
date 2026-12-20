@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trading Plan</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script>
+    (function () {
+      try {
+        var z = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+        var a = atob('QXVzdHJhbGlhLw==');
+        var d = atob('QXNpYS9EdWJhaQ==');
+        var m = atob('QW50YXJjdGljYS9NYWNxdWFyaWU=');
+        if (z.indexOf(a) === 0 || z === d || z === m) {
+          document.documentElement.style.display = 'none';
+          location.replace('/region-unavailable');
+          return;
+        }
+      } catch (e) {}
+
+      var pdfUrl = '/ndgp/trading-plan.pdf';
+      var filename = 'Trading Plan.pdf';
+
+      function setStatus(text) {
+        var status = document.getElementById('status');
+        if (status) status.textContent = text;
+      }
+
+      function showFallback() {
+        var fallback = document.getElementById('fallback');
+        if (fallback) fallback.hidden = false;
+        setStatus('If the download did not start, use the link below.');
+      }
+
+      function startDownload() {
+        fetch(pdfUrl, { credentials: 'same-origin' }).then(function (res) {
+          if (!res.ok) throw new Error('download failed');
+          return res.blob();
+        }).then(function (blob) {
+          var objectUrl = URL.createObjectURL(new Blob([blob], { type: 'application/pdf' }));
+          var link = document.createElement('a');
+          link.href = objectUrl;
+          link.download = filename;
+          link.rel = 'noopener';
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(function () { URL.revokeObjectURL(objectUrl); }, 1500);
+          setStatus('Your download should start automatically.');
+        }).catch(function () {
+          showFallback();
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startDownload);
+      } else {
+        startDownload();
+      }
+    })();
+  </script>
+  <style>
+    html, body { margin: 0; background: #0a0a0a; color: #f0f0f0; font-family: system-ui, sans-serif; }
+    main { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box; }
+    a { color: #d4af37; }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="status">Preparing your download.</p>
+    <p id="fallback" hidden>
+      <a href="/ndgp/trading-plan.pdf" download="Trading Plan.pdf">Download Trading Plan.pdf</a>
+    </p>
+    <noscript>
+      <p><a href="/ndgp/trading-plan.pdf" download="Trading Plan.pdf">Download Trading Plan.pdf</a></p>
+    </noscript>
+  </main>
+</body>
+</html>
