@@ -3,8 +3,10 @@
 // Secret binding: BYPASS_TOKEN (set via Cloudflare, never stored in this file).
 // Preview only: this file is not deployed. After the existing blocks, any capitalization of
 // /DayTradingMachine is rewritten to the GitHub Pages path so the HTML redirect can run.
-// Also preview-only: /ndgp/trading-plan.pdf is not served as a top-level navigation, so a
-// direct PDF URL cannot skip the /ndgp timezone check. Allowed PDF fetches get a download header.
+// Also preview-only: /ndgp pages and /ndgp/trading-plan.pdf skip the Cloudflare edge cache
+// and are returned with Cache-Control: no-store. A top-level PDF navigation redirects to
+// /ndgp (also no-store) so that URL cannot skip the timezone check. Allowed PDF fetches
+// keep the download header.
 
 const BLOCKED_COUNTRIES = new Set(['AU', 'AE', 'T1']); // T1 = Tor exit nodes
 
@@ -179,15 +181,63 @@ function canonicalDayTradingMachineUrl(url) {
 function fetchOrigin(request) {
   const url = new URL(request.url);
   const canonical = canonicalDayTradingMachineUrl(url);
-  if (!canonical || canonical.pathname === url.pathname) return fetch(request);
-  return fetch(new Request(canonical.toString(), request));
+  const target = canonical || url;
+  const init = edgeCacheBypassInit(target.pathname);
+  if (!canonical || canonical.pathname === url.pathname) {
+    return init ? fetch(request, init) : fetch(request);
+  }
+  const rewritten = new Request(canonical.toString(), request);
+  return init ? fetch(rewritten, init) : fetch(rewritten);
 }
 
 const NDGP_PDF_PATH = '/ndgp/trading-plan.pdf';
 const NDGP_PAGE_PATH = '/ndgp';
+const NDGP_PAGE_PATHS = new Set([
+  '/ndgp',
+  '/ndgp/',
+  '/ndgp.html',
+  '/ndgp/index.html',
+]);
 
 function isNdgpPdfPath(pathname) {
   return pathname === NDGP_PDF_PATH;
+}
+
+function isNdgpPagePath(pathname) {
+  return NDGP_PAGE_PATHS.has(pathname);
+}
+
+// Skip the Cloudflare edge cache for /ndgp and the trading-plan PDF.
+// cacheTtl 0 expires an edge entry immediately. Negative cacheTtlByStatus tells
+// Cloudflare not to cache any status at all, and does not turn on Cache Everything.
+// cache: 'no-store' does not read a previously cached copy and does not store the
+// origin response. cacheEverything stays false.
+function edgeCacheBypassInit(pathname) {
+  if (!isNdgpPagePath(pathname) && !isNdgpPdfPath(pathname)) return null;
+  return {
+    cache: 'no-store',
+    cf: {
+      cacheTtl: 0,
+      cacheEverything: false,
+      cacheTtlByStatus: {
+        '100-199': -1,
+        '200-299': -1,
+        '300-399': -1,
+        '400-499': -1,
+        '500-599': -1,
+      },
+    },
+  };
+}
+
+function withNoStore(response) {
+  const headers = new Headers(response.headers);
+  headers.set('cache-control', 'no-store');
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
 }
 
 // Top-level opens of the PDF file would skip the HTML timezone check. Send those
@@ -204,14 +254,20 @@ function isTopLevelPdfNavigation(request) {
 function ndgpPdfNavigationRedirect(url) {
   const next = new URL(url.toString());
   next.pathname = NDGP_PAGE_PATH;
-  return Response.redirect(next.toString(), 302);
+  return new Response(null, {
+    status: 302,
+    headers: {
+      location: next.toString(),
+      'cache-control': 'no-store',
+    },
+  });
 }
 
 // Stream the PDF through. GitHub Pages cannot set Content-Disposition itself.
 function withPdfDownloadHeaders(response) {
   const headers = new Headers(response.headers);
   headers.set('content-disposition', 'attachment; filename="Trading Plan.pdf"');
-  headers.set('cache-control', 'no-store, no-cache, must-revalidate, private');
+  headers.set('cache-control', 'no-store');
   headers.set('x-robots-tag', 'noindex, nofollow');
   headers.set('x-content-type-options', 'nosniff');
   return new Response(response.body, {
@@ -225,19 +281,21 @@ async function passThrough(request) {
   const url = new URL(request.url);
   const response = await fetchOrigin(request);
   if (isNdgpPdfPath(url.pathname)) {
-    if (!response.ok) return response;
+    if (!response.ok) return withNoStore(response);
     return withPdfDownloadHeaders(response);
   }
   const type = response.headers.get('content-type') || '';
-  if (!type.toLowerCase().includes('text/html')) return response;
-
-  return new HTMLRewriter()
-    .on('head', {
-      element(el) {
-        el.prepend(`<script>${CLOCK_SCRIPT}</script>`, { html: true });
-      },
-    })
-    .transform(response);
+  const transformed = type.toLowerCase().includes('text/html')
+    ? new HTMLRewriter()
+        .on('head', {
+          element(el) {
+            el.prepend(`<script>${CLOCK_SCRIPT}</script>`, { html: true });
+          },
+        })
+        .transform(response)
+    : response;
+  if (isNdgpPagePath(url.pathname)) return withNoStore(transformed);
+  return transformed;
 }
 
 function isTrustedCrawler(ua, asn) {
@@ -310,7 +368,14 @@ export default {
       // Fail closed for blocked, empty or unknown countries. Fail open for all others,
       // so a Worker bug does not take the site down for allowed visitors.
       if (blockedCountry) return blockResponse();
-      return fetchOrigin(request);
+      const response = await fetchOrigin(request);
+      try {
+        const path = new URL(request.url).pathname;
+        if (isNdgpPagePath(path) || isNdgpPdfPath(path)) return withNoStore(response);
+      } catch (e) {
+        return response;
+      }
+      return response;
     }
   },
 };
